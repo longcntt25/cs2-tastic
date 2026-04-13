@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CS2 TASTIC | Tactical Lineup Hub</title>
+    <meta name="description" content="CS2 Tastic — Browse tactical lineups for every map and site.">
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="logo">
+                <h1>CS/<span>TACTIC</span></h1>
+            </div>
+            <nav class="nav-tree" id="nav-tree">
+                <div style="padding: 8px 12px; color: var(--text-muted); font-size: 0.78rem;">Loading...</div>
+            </nav>
+        </aside>
+
+        <!-- Main -->
+        <main class="main-content">
+            <header class="top-bar">
+                <h2 id="current-path">Select a Map</h2>
+                <span id="stats-info" style="font-size: 0.75rem; color: var(--text-muted);"></span>
+            </header>
+            <div class="content-grid" id="video-grid"></div>
+        </main>
+    </div>
+
+    <!-- Video Modal — clean, no background box -->
+    <div class="modal-overlay" id="video-modal">
+        <div class="video-modal-inner" id="video-modal-inner">
+            <button class="video-close-btn" id="close-modal" title="Close">&times;</button>
+            <div id="player-container"></div>
+        </div>
+    </div>
+
+    <!-- Hidden Admin Gear -->
+    <a href="admin.html" class="admin-gear" title="Admin Dashboard">⚙️</a>
+
+    <script src="app.js"></script>
+</body>
+</html>

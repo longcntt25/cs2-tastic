@@ -1,0 +1,574 @@
+/* 
+    CS2 Tastic - Professional Minimalist UI
+    Clean, Tactical, No Overkill.
+*/
+
+:root {
+    --bg-main: #0a0b0d;
+    --bg-surface: #121417;
+    --bg-card: #1a1d21;
+    --accent: #ff9d00;
+    --text-main: #f8fafc;
+    --text-muted: #64748b;
+    --border: #2d3139;
+    --danger: #ef4444;
+    --radius: 8px;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', -apple-system, sans-serif;
+    background-color: var(--bg-main);
+    color: var(--text-main);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* ==================== LAYOUT ==================== */
+.app-container {
+    display: flex;
+    height: 100vh;
+    overflow: hidden;
+}
+
+/* ==================== SIDEBAR ==================== */
+.sidebar {
+    width: 260px;
+    flex-shrink: 0;
+    background: var(--bg-surface);
+    border-right: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    padding: 24px 16px;
+    overflow-y: auto;
+}
+
+.logo {
+    padding: 0 8px;
+    margin-bottom: 24px;
+}
+
+.logo .back-link {
+    display: block;
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    text-decoration: none;
+    margin-bottom: 10px;
+    transition: color 0.2s;
+}
+
+.logo .back-link:hover {
+    color: var(--text-main);
+}
+
+.logo h1 {
+    font-size: 1.1rem;
+    font-weight: 800;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.logo span { color: var(--accent); }
+
+/* ==================== NAV TREE ==================== */
+.nav-tree {
+    flex: 1;
+    overflow-y: auto;
+}
+
+.nav-item {
+    margin-bottom: 2px;
+}
+
+.nav-link {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 12px;
+    border-radius: 6px;
+    text-decoration: none;
+    color: #94a3b8; /* Tăng độ sáng cho text bình thường */
+    font-size: 0.85rem; /* Chữ to hơn chút xíu để dễ đọc */
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.15s, color 0.15s;
+    border: none;
+    background: none;
+    width: 100%;
+    text-align: left;
+}
+
+.nav-link:hover {
+    background: rgba(255, 255, 255, 0.06);
+    color: #f8fafc;
+}
+
+.nav-link.active {
+    background: rgba(255, 157, 0, 0.15);
+    color: #fff; /* Chữ trắng sáng thay vì màu cam khó đọc khi bị chìm */
+    font-weight: 600;
+}
+
+.nav-group-label {
+    font-size: 0.65rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--text-muted);
+    padding: 12px 12px 4px;
+}
+
+.nav-sub-link {
+    padding-left: 20px;
+}
+
+.tree-branch {
+    color: rgba(255, 255, 255, 0.3); /* Sáng hơn nhiều so với màu border cũ */
+    font-family: monospace;
+    font-size: 1.1rem;
+    line-height: 1;
+}
+
+.count-badge {
+    background: rgba(255, 255, 255, 0.12); /* Nổi bật hơn */
+    color: #f8fafc; /* Màu trắng sáng hẳn */
+    padding: 3px 7px;
+    border-radius: 4px;
+    font-size: 0.7rem;
+    font-weight: 700;
+    margin-left: auto;
+}
+
+.nav-link .tag {
+    margin-bottom: 0;
+    padding: 3px 6px;
+    font-size: 9px;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.05); /* Viền mờ để bo khung */
+}
+
+/* ==================== MAIN CONTENT ==================== */
+.main-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    background: var(--bg-main);
+}
+
+.top-bar {
+    height: 64px;
+    flex-shrink: 0;
+    padding: 0 32px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--border);
+}
+
+.top-bar h2 {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--text-main);
+}
+
+/* ==================== CONTENT GRID ==================== */
+.content-grid {
+    flex: 1;
+    padding: 32px;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 20px;
+    overflow-y: auto;
+    align-content: start;
+}
+
+/* ==================== MAP CARD ==================== */
+.map-card {
+    cursor: pointer;
+    height: 180px;
+    position: relative;
+    border-radius: var(--radius);
+    overflow: hidden;
+    border: 1px solid var(--border);
+    transition: border-color 0.2s, transform 0.2s;
+}
+
+.map-card:hover {
+    border-color: var(--accent);
+    transform: translateY(-2px);
+}
+
+.map-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.35;
+    transition: opacity 0.2s;
+}
+
+.map-card:hover img { opacity: 0.5; }
+
+.map-card-text {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+}
+
+.map-card-text h3 {
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    font-size: 1rem;
+    font-weight: 800;
+}
+
+.map-card-text p {
+    font-size: 0.65rem;
+    color: var(--text-muted);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+/* ==================== VIDEO CARD ==================== */
+.card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    cursor: pointer;
+    transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.card:hover {
+    transform: translateY(-2px);
+    border-color: var(--accent);
+}
+
+.card-thumb {
+    aspect-ratio: 16/9;
+    background: #000;
+    position: relative;
+    overflow: hidden;
+}
+
+.card-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+}
+
+.card:hover .card-thumb img {
+    transform: scale(1.03);
+}
+
+.play-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(0,0,0,0.45);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: opacity 0.2s ease;
+    font-size: 2rem;
+}
+
+.card:hover .play-overlay { opacity: 1; }
+
+.card-info { padding: 14px 16px 16px; }
+
+.tag {
+    font-size: 9px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    padding: 2px 7px;
+    border-radius: 3px;
+    background: var(--border);
+    margin-bottom: 8px;
+    display: inline-block;
+}
+
+.tag-ct { color: #60a5fa; }
+.tag-t  { color: #fbbf24; }
+
+.card-title {
+    font-size: 0.9rem;
+    font-weight: 600;
+    margin-bottom: 4px;
+    line-height: 1.3;
+}
+
+.card-site {
+    font-size: 0.72rem;
+    color: var(--text-muted);
+}
+
+/* Admin edit button inside card */
+.card-edit-btn {
+    display: block;
+    width: 100%;
+    margin-top: 12px;
+    padding: 7px;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    background: transparent;
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    color: var(--text-muted);
+    cursor: pointer;
+    transition: border-color 0.2s, color 0.2s;
+}
+
+.card-edit-btn:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+}
+
+/* ==================== VIDEO MODAL ==================== */
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.88);
+    backdrop-filter: blur(8px);
+    z-index: 1000;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+}
+
+.modal-overlay.open { display: flex; }
+
+/* Video player modal — no background box, pure video */
+.video-modal-inner {
+    position: relative;
+    width: 100%;
+    max-width: 900px;
+}
+
+.video-modal-inner.is-shorts {
+    max-width: 400px;
+}
+
+/* Default landscape player */
+#player-container {
+    aspect-ratio: 16 / 9;
+    width: 100%;
+    background: #000;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+/* Shorts: portrait */
+#player-container.is-shorts {
+    aspect-ratio: 9 / 16;
+    max-height: 80vh;
+    width: auto;
+    margin: 0 auto;
+}
+
+#player-container iframe {
+    width: 100%;
+    height: 100%;
+    border: none;
+    display: block;
+}
+
+/* Floating close button */
+.video-close-btn {
+    position: absolute;
+    top: -12px;
+    right: -44px;
+    width: 36px;
+    height: 36px;
+    background: none;
+    border: none;
+    color: rgba(255,255,255,0.7);
+    font-size: 2rem;
+    line-height: 1;
+    cursor: pointer;
+    transition: color 0.2s;
+    padding: 0;
+}
+
+.video-close-btn:hover { color: #fff; }
+
+/* ==================== ADMIN MODALS ==================== */
+.modal-content {
+    background: var(--bg-surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    width: 100%;
+    max-width: 480px;
+    position: relative;
+}
+
+.modal-header {
+    padding: 20px 24px 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--border);
+}
+
+.modal-header h3 {
+    font-size: 0.9rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.close-btn {
+    background: none;
+    border: none;
+    color: var(--text-muted);
+    font-size: 1.4rem;
+    cursor: pointer;
+    line-height: 1;
+    padding: 2px 6px;
+    border-radius: 4px;
+    transition: color 0.2s, background 0.2s;
+}
+
+.close-btn:hover {
+    color: var(--text-main);
+    background: rgba(255,255,255,0.05);
+}
+
+.modal-body { padding: 20px 24px 24px; }
+
+/* ==================== FORMS ==================== */
+.field { margin-bottom: 14px; }
+
+.field label {
+    display: block;
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: var(--text-muted);
+    margin-bottom: 6px;
+}
+
+.field input,
+.field select {
+    width: 100%;
+    background: var(--bg-main);
+    border: 1px solid var(--border);
+    padding: 9px 12px;
+    border-radius: 6px;
+    color: var(--text-main);
+    font-size: 0.875rem;
+    font-family: inherit;
+    outline: none;
+    transition: border-color 0.2s;
+    appearance: none;
+    -webkit-appearance: none;
+}
+
+.field select {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%2364748b' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 12px center;
+    padding-right: 32px;
+}
+
+.field input:focus,
+.field select:focus {
+    border-color: var(--accent);
+}
+
+.flex   { display: flex; }
+.gap-2  { gap: 8px; }
+.mt-2   { margin-top: 8px; }
+
+/* ==================== BUTTONS ==================== */
+.btn {
+    padding: 9px 20px;
+    border-radius: 6px;
+    font-weight: 600;
+    font-size: 0.8rem;
+    letter-spacing: 0.3px;
+    cursor: pointer;
+    border: none;
+    transition: opacity 0.15s, background 0.15s;
+    font-family: inherit;
+}
+
+.btn-primary {
+    background: var(--accent);
+    color: #000;
+}
+
+.btn-primary:hover { opacity: 0.88; }
+
+.btn-ghost {
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--text-main);
+}
+
+.btn-ghost:hover { background: rgba(255,255,255,0.05); }
+
+/* Delete — subtle link style */
+.btn-delete {
+    display: block;
+    width: 100%;
+    margin-top: 12px;
+    padding: 8px;
+    background: transparent;
+    border: none;
+    color: var(--danger);
+    font-size: 0.78rem;
+    font-weight: 500;
+    text-align: center;
+    cursor: pointer;
+    border-radius: 4px;
+    transition: background 0.15s;
+    font-family: inherit;
+}
+
+.btn-delete:hover {
+    background: rgba(239, 68, 68, 0.08);
+}
+
+/* ==================== ADMIN GEAR ICON ==================== */
+.admin-gear {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    width: 40px;
+    height: 40px;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    font-size: 1.1rem;
+    transition: border-color 0.2s;
+    z-index: 50;
+    opacity: 0.6;
+}
+
+.admin-gear:hover {
+    border-color: var(--accent);
+    opacity: 1;
+}
+
+/* ==================== UTILITY ==================== */
+.hidden { display: none !important; }

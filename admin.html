@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | CS2 TASTIC</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- Login overlay -->
+    <div id="login-overlay" class="modal-overlay" style="background: var(--bg-main); display: flex;">
+        <div class="modal-content" style="max-width: 340px;">
+            <div class="modal-body" style="padding: 36px 32px; text-align: center;">
+                <h1 style="font-size: 1rem; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 24px;">Admin Access</h1>
+                <div class="field" style="text-align: left; margin-bottom: 16px;">
+                    <label>Master Key</label>
+                    <input type="password" id="login-key" placeholder="••••••••" autocomplete="current-password">
+                </div>
+                <button class="btn btn-primary" id="btn-login" style="width: 100%;">UNLOCK</button>
+                <p style="margin-top: 16px;">
+                    <a href="index.html" style="color: var(--text-muted); font-size: 0.78rem; text-decoration: none;">← Return to site</a>
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- App Shell -->
+    <div class="app-container">
+        <aside class="sidebar">
+            <div class="logo">
+                <a href="index.html" class="back-link">← Back to Website</a>
+                <h1>Admin<span>Panel</span></h1>
+            </div>
+            <button class="btn btn-primary" id="btn-add-toggle" style="width: 100%; margin-bottom: 20px;">+ Add Lineup</button>
+            <nav class="nav-tree" id="nav-tree"></nav>
+        </aside>
+
+        <main class="main-content">
+            <header class="top-bar">
+                <h2 id="current-path">Management</h2>
+                <button class="btn btn-ghost" id="btn-open-settings" style="font-size: 0.75rem;">API Settings</button>
+            </header>
+            <div class="content-grid" id="video-grid"></div>
+        </main>
+    </div>
+
+    <!-- Add Modal -->
+    <div class="modal-overlay" id="add-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>New Lineup</h3>
+                <button class="close-btn close-modal">&times;</button>
+            </div>
+            <form id="add-lineup-form" class="modal-body">
+                <div class="field">
+                    <label>Map Name</label>
+                    <input type="text" id="new-map" placeholder="Mirage" required>
+                </div>
+                <div class="flex gap-2">
+                    <div class="field" style="flex:1;">
+                        <label>Side</label>
+                        <select id="new-side">
+                            <option value="CT Side">CT Side</option>
+                            <option value="T Side">T Side</option>
+                        </select>
+                    </div>
+                    <div class="field" style="flex:1;">
+                        <label>Site</label>
+                        <input type="text" id="new-site" placeholder="A Site" required>
+                    </div>
+                </div>
+                <div class="field">
+                    <label>Lineup Name</label>
+                    <input type="text" id="new-name" placeholder="Smoke Stairs" required>
+                </div>
+                <div class="field">
+                    <label>YouTube Link</label>
+                    <input type="url" id="new-url" placeholder="https://youtu.be/..." required>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 4px;">Create Record</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Edit Modal -->
+    <div class="modal-overlay" id="edit-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Edit Lineup</h3>
+                <button class="close-btn close-modal">&times;</button>
+            </div>
+            <form id="edit-lineup-form" class="modal-body">
+                <input type="hidden" id="edit-id">
+                <div class="field">
+                    <label>Map Name</label>
+                    <input type="text" id="edit-map" required>
+                </div>
+                <div class="flex gap-2">
+                    <div class="field" style="flex:1;">
+                        <label>Side</label>
+                        <select id="edit-side">
+                            <option value="CT Side">CT Side</option>
+                            <option value="T Side">T Side</option>
+                        </select>
+                    </div>
+                    <div class="field" style="flex:1;">
+                        <label>Site</label>
+                        <input type="text" id="edit-site" required>
+                    </div>
+                </div>
+                <div class="field">
+                    <label>Lineup Name</label>
+                    <input type="text" id="edit-name" required>
+                </div>
+                <div class="field">
+                    <label>YouTube Link</label>
+                    <input type="url" id="edit-url" required>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 4px;">Save Changes</button>
+                <button type="button" class="btn-delete" id="btn-delete">Permanently delete this lineup</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- API Settings Modal -->
+    <div class="modal-overlay" id="settings-modal">
+        <div class="modal-content" style="max-width: 420px;">
+            <div class="modal-header">
+                <h3>Database Config</h3>
+                <button class="close-btn close-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="field">
+                    <label>Google Web App URL</label>
+                    <input type="url" id="script-url" placeholder="https://script.google.com/macros/s/...">
+                </div>
+                <button class="btn btn-primary" id="btn-save-settings" style="width: 100%;">Save & Sync</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="admin.js"></script>
+</body>
+</html>
